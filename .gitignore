@@ -8,3 +8,4 @@ __pycache__/
 *.p12
 *.pem
 launcher/out/
+!design/prototype/app/Civic.apk
