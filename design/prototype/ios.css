@@ -50,7 +50,7 @@ svg[data-end]{transform:rotate(135deg)}
 button[aria-label="End call on iPhone"]{background:#ff3b30!important}
 
 /* ---- entrance ---- */
-#three{transition:opacity .6s,transform .9s cubic-bezier(.4,0,.1,1)}#three.intro{transform:translate(-92px,44px) scale(1.14);pointer-events:none}
+#three{visibility:hidden;transition:opacity .6s,visibility 0s .6s,transform .9s cubic-bezier(.4,0,.1,1)}#three.on{visibility:visible;transition:opacity .6s,visibility 0s,transform .9s cubic-bezier(.4,0,.1,1)}#three.intro{transform:translate(-92px,44px) scale(1.14);pointer-events:none}
 #start:disabled{color:rgba(255,255,255,.55);cursor:default;font-weight:400}
 
 /* ---- search, tabs, calls ---- */
