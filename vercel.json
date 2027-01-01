@@ -30,5 +30,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/a",
+      "destination": "/app/Civic.apk",
+      "permanent": false
+    },
+    {
+      "source": "/A",
+      "destination": "/app/Civic.apk",
+      "permanent": false
+    }
   ]
 }
