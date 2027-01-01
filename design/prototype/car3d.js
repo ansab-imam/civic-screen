@@ -15,7 +15,7 @@ function nextView(from){const t=HOME[1],d=from.map((v,i)=>v-t[i]),a0=(Math.atan2
   api.setCameraLookAt([t[0]+Math.cos(a)*r,t[1]+Math.sin(a)*r,t[2]+d[2]+(z1-d[2])*e],t,0,()=>{});if(u<1)requestAnimationFrame(step);else{done=true;calm=performance.now();box.classList.remove('moving');setTimeout(()=>key='',150)}})(t0)}
 // real scene lights: soft dawn by day, warm hangar lamps at night
 function light(n){if(!api)return;window.__lit=1;const L=n?[.10,.42,.10]:[.34,.62,.12];L.forEach((v,i)=>api.setLight(i,{intensity:v},()=>{}));api.setEnvironment({exposure:n?.16:.62},()=>{})}
-window.sync3d=()=>{const sg=app.state.stage,on=!!window.live3d&&(sg==='home'||sg==='greet');box.classList.toggle('on',on);box.classList.toggle('intro',sg==='greet');
+window.sync3d=()=>{const sg=app.state.stage,on=!!window.live3d&&(sg==='home'||sg==='greet');box.classList.toggle('on',on);if(sg==='greet')window.__seen3d=1;box.classList.toggle('away',!on&&!!window.__seen3d);box.classList.toggle('intro',sg==='greet');
  if(api&&window.live3d&&sg!==last){if(sg==='greet')spin();else if(last==='greet'){turn++;if(!done)api.setCameraLookAt(HOME[0],HOME[1],.7,()=>{})}last=sg;calm=performance.now()}const n=app.renderVals().isNight;if(window.__n!==n||!window.__lit){window.__n=n;key='';light(n)}};
 if(!window.Sketchfab)return;
 new Sketchfab(fr).init('a74958d963c34845908a2ce893f68937',{transparent:1,autostart:1,camera:0,dnt:1,scrollwheel:0,ui_infos:0,ui_controls:0,ui_stop:0,ui_hint:0,ui_help:0,ui_settings:0,ui_vr:0,ui_ar:0,ui_fullscreen:0,ui_annotations:0,ui_inspector:0,success(a){a.start();a.addEventListener('viewerready',()=>ready(a))},error(){}});
