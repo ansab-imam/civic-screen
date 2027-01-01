@@ -1,0 +1,18 @@
+# Builds the panel test app for free on GitHub. Download CivicTest from the run's Artifacts.
+name: panel-test
+on:
+  workflow_dispatch:
+  push:
+    paths: ["panel-test/**", ".github/workflows/panel-test.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: bash panel-test/build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: CivicTest, path: panel-test/CivicTest.apk, if-no-files-found: error }

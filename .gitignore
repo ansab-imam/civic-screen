@@ -1,0 +1,7 @@
+reference/
+design/local/*.html
+design/project/*.html
+out/
+*.keystore
+*.apk
+__pycache__/

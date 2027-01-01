@@ -1,0 +1,345 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2027-01-01T00:00:15Z"
+ },
+ "title": "Civic home screen options",
+ "launch": {
+  "view": "canvas",
+  "page": "v5"
+ },
+ "pages": [
+  {
+   "id": "v5",
+   "name": "A1 home screen"
+  },
+  {
+   "id": "v4",
+   "name": "3 home screen options"
+  },
+  {
+   "id": "v3",
+   "name": "Home screen, round 2"
+  },
+  {
+   "id": "v2",
+   "name": "Round 1"
+  },
+  {
+   "id": "old",
+   "name": "First ideas"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "1. Showroom",
+   "page": "old"
+  },
+  "Cluster.dc.html": {
+   "x": 1104,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "2. Digital cluster",
+   "page": "old"
+  },
+  "MapFirst.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "3. Map first",
+   "page": "old"
+  },
+  "Blocks.dc.html": {
+   "x": 1104,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "4. Big blocks",
+   "page": "old"
+  },
+  "NightRoad.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "5. Night road",
+   "page": "old"
+  },
+  "Civic.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "Try it: full demo",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "HomeDay.dc.html": {
+   "x": 1104,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "Home, day",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "HomeNight.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "Home, night",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "Maps3D.dc.html": {
+   "x": 1104,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "Maps, 3D",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "MapsSatellite.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "Maps, satellite",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "IPhone.dc.html": {
+   "x": 1104,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "iPhone on screen",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "RunwayDay.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "1. Runway, day",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "RunwayNight.dc.html": {
+   "x": 1104,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "1. Runway, night",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "LahoreDay.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "2. Lahore, day",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "LahoreNight.dc.html": {
+   "x": 1104,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "2. Lahore, night",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "MountainsDay.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "3. Mountains, day",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "MountainsNight.dc.html": {
+   "x": 1104,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "3. Mountains, night",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "Mirror.dc.html": {
+   "x": 0,
+   "y": 2160,
+   "w": 1024,
+   "h": 600,
+   "title": "iPhone mirrored",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "CallView.dc.html": {
+   "x": 1104,
+   "y": 2160,
+   "w": 1024,
+   "h": 600,
+   "title": "Call on both screens",
+   "page": "v3",
+   "is_interactive": true
+  },
+  "CleanDay.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "A. Clean, day",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "CleanNight.dc.html": {
+   "x": 1104,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "A. Clean, night",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "PhoneDay.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "B. iPhone always on, day",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "PhoneNight.dc.html": {
+   "x": 1104,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "B. iPhone always on, night",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "ShowroomDay.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "C. Showroom, day",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "ShowroomNight.dc.html": {
+   "x": 1104,
+   "y": 1440,
+   "w": 1024,
+   "h": 600,
+   "title": "C. Showroom, night",
+   "page": "v4",
+   "is_interactive": true
+  },
+  "Piece-p4t0.dc.html": {
+   "frameless": true,
+   "h": 554,
+   "title": "Div",
+   "w": 1024,
+   "x": -1309,
+   "y": 969,
+   "page": "v4"
+  },
+  "A1Day.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "A1. Home, day",
+   "page": "v5",
+   "is_interactive": true
+  },
+  "A1Night.dc.html": {
+   "x": 1104,
+   "y": 0,
+   "w": 1024,
+   "h": 600,
+   "title": "A1. Home, night",
+   "page": "v5",
+   "is_interactive": true
+  },
+  "A1Welcome.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "A1. Welcome on start",
+   "page": "v5",
+   "is_interactive": true
+  },
+  "A1Phone.dc.html": {
+   "x": 1104,
+   "y": 720,
+   "w": 1024,
+   "h": 600,
+   "title": "A1. iPhone open",
+   "page": "v5",
+   "is_interactive": true
+  },
+  "A1Credits.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1024,
+   "h": 110,
+   "title": "Photo credits",
+   "page": "v5"
+  }
+ },
+ "order": [
+  "A1Day.dc.html",
+  "A1Night.dc.html",
+  "A1Welcome.dc.html",
+  "A1Phone.dc.html",
+  "A1Credits.dc.html",
+  "CleanDay.dc.html",
+  "CleanNight.dc.html",
+  "PhoneDay.dc.html",
+  "PhoneNight.dc.html",
+  "ShowroomDay.dc.html",
+  "ShowroomNight.dc.html",
+  "RunwayDay.dc.html",
+  "RunwayNight.dc.html",
+  "LahoreDay.dc.html",
+  "LahoreNight.dc.html",
+  "MountainsDay.dc.html",
+  "MountainsNight.dc.html",
+  "Mirror.dc.html",
+  "CallView.dc.html",
+  "Civic.dc.html",
+  "HomeDay.dc.html",
+  "HomeNight.dc.html",
+  "Maps3D.dc.html",
+  "MapsSatellite.dc.html",
+  "IPhone.dc.html",
+  "Main.dc.html",
+  "Cluster.dc.html",
+  "MapFirst.dc.html",
+  "Blocks.dc.html",
+  "NightRoad.dc.html",
+  "Piece-p4t0.dc.html"
+ ],
+ "notes": {},
+ "designSystems": [],
+ "attachments": {}
+}
