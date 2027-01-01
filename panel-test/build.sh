@@ -2,8 +2,8 @@
 # Needs Java 17 and an Android SDK in ANDROID_HOME (GitHub's ubuntu runners have both).
 set -euo pipefail
 cd "$(dirname "$0")"
-B=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1); B="${B%/}"
-A=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)
+B=$(ls -d "$ANDROID_HOME"/build-tools/*/ | grep -Ev "rc|beta|preview" | sort -V | tail -1); B="${B%/}"
+A=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | grep -Ev "beta|preview|ext|-[A-Z]" | sort -V | tail -1)
 echo "tools $B, platform $A"
 rm -rf out; mkdir -p out/classes
 "$B/aapt2" link -o out/base.apk -I "$A" --manifest AndroidManifest.xml
@@ -15,4 +15,4 @@ javac -Xlint:-options -source 8 -target 8 -classpath "$A" -d out/classes $(find 
 keytool -genkeypair -keystore out/test.keystore -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Panel Test"
 "$B/apksigner" sign --ks out/test.keystore --ks-pass pass:android --min-sdk-version 21 --out CivicTest.apk out/aligned.apk
 "$B/apksigner" verify --verbose CivicTest.apk
-"$B/aapt2" dump badging CivicTest.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|launchable"
+"$B/aapt2" dump badging CivicTest.apk | grep -iE "^package|sdkVersion|application-label|targetSdk|uses-permission|launchable"
