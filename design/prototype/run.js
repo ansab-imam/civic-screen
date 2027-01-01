@@ -44,8 +44,9 @@ window.carData=d=>{const{speed,...car}=d;c.setState(z=>({...(speed==null?{}:{spe
 // a real keyboard also types into the search box
 addEventListener('keydown',e=>{if(!c.state.kb||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')c.setState({kb:'',q:''});else if(e.key==='Enter')c.renderVals().qDone();else if(e.key==='Backspace'||/^[a-z -]$/i.test(e.key))c.type(e.key);else return;e.preventDefault()});
 // fit the panel to the window
-const bez=document.getElementById('bezel'),room=document.getElementById('room'),fit=()=>{const k=Math.min(room.clientWidth/1024,room.clientHeight/600);bez.style.transform=Math.abs(k-1)<.01?'none':'scale('+k+')'};
-addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,50));fit();
+const bez=document.getElementById('bezel'),room=document.getElementById('room'),fit=()=>{const w=room.clientWidth||window.innerWidth||screen.width,h=room.clientHeight||window.innerHeight||screen.height,k=Math.min(w/1024,h/600);if(!(k>0.05)||!isFinite(k)){bez.style.transform='none';return}bez.style.transform=Math.abs(k-1)<.01?'none':'scale('+k+')'};
+// inside the car app the screen can measure as zero for a moment: never shrink the design to nothing, and measure again
+addEventListener('resize',fit);addEventListener('load',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,50));fit();[200,600,1500,3000].forEach(t=>setTimeout(fit,t));
 const st=document.getElementById('start');st.textContent='Getting your car ready';st.disabled=true;
 window.carReady=()=>{st.textContent='Start the car';st.disabled=false};setTimeout(()=>window.carReady(),window.Sketchfab===undefined&&!navigator.onLine?0:15000);
 st.onclick=()=>{st.hidden=true;st.style.display='none';c.welcome()};

@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -37,6 +38,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.BaseAdapter;
+import android.widget.FrameLayout;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -68,6 +70,8 @@ public class Main extends Activity {
   final Handler ui = new Handler(Looper.getMainLooper());
   SharedPreferences prefs;
   boolean failedMain;
+  final List<String> errors = new ArrayList<>();
+  TextView diag;
 
   // ---------------------------------------------------------------- start
   @Override protected void onCreate(Bundle b) {
@@ -94,7 +98,13 @@ public class Main extends Activity {
     web.setHorizontalScrollBarEnabled(false);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.addJavascriptInterface(new Bridge(), "Car");
-    web.setWebChromeClient(new WebChromeClient());
+    web.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onConsoleMessage(ConsoleMessage m) {
+        if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR && errors.size() < 8)
+          errors.add(m.message() + " (" + tail(m.sourceId()) + ":" + m.lineNumber() + ")");
+        return false;
+      }
+    });
     web.setWebViewClient(new WebViewClient() {
       @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { failedMain = false; }
       @Override public void onPageFinished(WebView v, String url) {
@@ -113,7 +123,17 @@ public class Main extends Activity {
         return true;
       }
     });
-    setContentView(web, new ViewGroup.LayoutParams(-1, -1));
+    FrameLayout root = new FrameLayout(this);
+    root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+    diag = new TextView(this);
+    diag.setTextColor(Color.WHITE);
+    diag.setTextSize(15);
+    diag.setPadding(dp(24), dp(20), dp(24), dp(20));
+    diag.setBackgroundColor(Color.parseColor("#F20b0f17"));
+    diag.setVisibility(View.GONE);
+    diag.setOnClickListener(v -> { diag.setVisibility(View.GONE); retry(); });
+    root.addView(diag, new FrameLayout.LayoutParams(-1, -1));
+    setContentView(root, new ViewGroup.LayoutParams(-1, -1));
     hideBars();
     web.loadUrl(SITE);
 
@@ -130,6 +150,7 @@ public class Main extends Activity {
     });
 
     checkForAppUpdate();
+    ui.postDelayed(this::healthCheck, 15000);
     ui.postDelayed(this::setupStep, 1500);
   }
 
@@ -148,6 +169,29 @@ public class Main extends Activity {
     js("(function(){if(window.__civicStart)return;window.__civicStart=1;var n=0;(function t(){var b=[].slice.call(document.querySelectorAll('button,div,span')).filter(function(e){return e.children.length===0&&/^\\s*Start the car\\s*$/.test(e.textContent)&&e.offsetParent!==null})[0];"
       + "if(b){var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,o={bubbles:true,clientX:x,clientY:y};['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(k){try{b.dispatchEvent(new (k.indexOf('pointer')==0&&window.PointerEvent?PointerEvent:MouseEvent)(k,o))}catch(e){}});return}"
       + "if(++n<30)setTimeout(t,1000)})()})()");
+  }
+
+  static String tail(String u) { if (u == null) return "?"; int i = u.lastIndexOf('/'); return i >= 0 ? u.substring(i + 1) : u; }
+
+  // If the screen is still empty after a while, say why on screen, so a photo is enough to fix it.
+  void healthCheck() {
+    if (web == null || failedMain) return;
+    web.evaluateJavascript("(function(){var b=document.body;var t=b?b.innerText.trim().length:0;var ok=typeof app!=='undefined'&&!!document.getElementById('panel');"
+      + "var bz=document.getElementById('bezel');return JSON.stringify({ok:ok,text:t,w:innerWidth,h:innerHeight,scale:bz?bz.style.transform:'',stage:(typeof app!=='undefined'&&app.state)?app.state.stage:''})})()", r -> {
+      String res = r == null ? "" : r.replace("\\\"", "\"");
+      boolean good = res.contains("\"ok\":true") && !res.contains("\"text\":0");
+      if (good && errors.isEmpty()) return;
+      if (good) return;
+      StringBuilder sb = new StringBuilder("The screen did not start. Please take a photo of this and send it.\n\n");
+      sb.append("Web engine: ").append(web.getSettings().getUserAgentString()).append("\n");
+      sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")  App: 2\n");
+      sb.append("Page: ").append(res).append("\n\n");
+      if (errors.isEmpty()) sb.append("No error messages.\n");
+      for (String e : errors) sb.append("- ").append(e).append("\n");
+      sb.append("\nTap anywhere to try again.");
+      diag.setText(sb.toString());
+      diag.setVisibility(View.VISIBLE);
+    });
   }
 
   void js(String code) { ui.post(() -> { if (web != null) web.evaluateJavascript(code, null); }); }
