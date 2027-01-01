@@ -1,0 +1,21 @@
+# Builds the Civic home screen app for free on GitHub. Download Civic from the run's Artifacts.
+name: launcher
+on:
+  workflow_dispatch:
+  push:
+    paths: ["launcher/**", ".github/workflows/launcher.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: bash launcher/build.sh
+        env:
+          CIVIC_KEY_B64: ${{ secrets.CIVIC_KEY_B64 }}
+          CIVIC_KEY_PASS: ${{ secrets.CIVIC_KEY_PASS }}
+      - uses: actions/upload-artifact@v4
+        with: { name: Civic, path: launcher/Civic.apk, if-no-files-found: error }

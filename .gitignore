@@ -5,3 +5,6 @@ out/
 *.keystore
 *.apk
 __pycache__/
+*.p12
+*.pem
+launcher/out/
