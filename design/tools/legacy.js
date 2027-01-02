@@ -7,4 +7,5 @@ for(const f of ['proto.css','ios.css']){const p=path.join(P,f);if(fs.existsSync(
 const h=path.join(P,'index.html');let s=fs.readFileSync(h,'utf8');
 s=s.replace(/(<script[^>]*data-dc-script[^>]*>)([\s\S]*?)(<\/script>)/,(m,a,b,c)=>a+es.transformSync(b,T).code.replace(/<\/script/gi,'<\\/script')+c);
 s=s.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g,(m,a,b,c)=>a+es.transformSync(b,C).code+c);
+const v=(s.match(/glass\.js\?v=([a-z0-9]+)/)||[])[1];if(v)fs.writeFileSync(path.join(P,'build.json'),JSON.stringify({v:v}));
 fs.writeFileSync(h,s);console.log('legacy ok');
