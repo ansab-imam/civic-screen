@@ -1,88 +1,684 @@
-/* ---- glass ---- */
-.glass{box-shadow:0 10px 30px rgba(0,0,0,.22)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-.glass>img{display:none}
-.day .card,.day .tint{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.26));color:#0a0f18}
-.night .card,.night .tint{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));color:#fff}
-.card,.tint{-webkit-backdrop-filter:blur(7px) saturate(1.7);backdrop-filter:blur(7px) saturate(1.7)}
+.glass {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
 }
-.card,.tint{border:0;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.30),inset 1.2px 1.2px 1px -.4px rgba(255,255,255,.95),inset -1.2px -1.2px 1px -.4px rgba(255,255,255,.65),inset 0 0 14px rgba(255,255,255,.16)}
-.card{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.30),inset 1.2px 1.2px 1px -.4px rgba(255,255,255,.95),inset -1.2px -1.2px 1px -.4px rgba(255,255,255,.65),inset 0 0 14px rgba(255,255,255,.16),0 8px 26px rgba(0,0,0,.20)}
-.night .card,.night .tint{text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.day .tint .dim,.day .card .dim{color:#27303c}.night .tint .dim,.night .card .dim{color:#d5dbe5}
-.day .tint[data-lens^="992x"]{--lit:1.22}
-.day .card,.day .tint[data-lens^="208x"]{--lit:.97;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14))}
-button[aria-label="End call on iPhone"] svg{transform:rotate(135deg)}
-.tint{box-shadow:inset 0 0 0 .6px rgba(255,255,255,.45),inset 1.6px 1.6px 1.200px -.4px #fff,inset -1.6px -1.6px 1.200px -.4px rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.2)}
-/* ---- screens ---- */
-.scr{position:absolute;left:0;top:0;width:1024px;height:600px;overflow:hidden;background:#0b0f17}
-.day .scr{color:#0a0f18}.night .scr,.scr .wtxt{color:#fff}.wtxt{text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.seg{background:transparent;transition:background .25s,color .25s}.day .seg.on{background:rgba(255,255,255,.85)!important;color:#0a0f18!important;box-shadow:0 2px 8px rgba(0,0,0,.16)}.night .seg.on{background:rgba(255,255,255,.28)!important;color:#fff!important}.seg.off{background:transparent!important;color:inherit!important}
-.art0{background:linear-gradient(160deg,#ff9a5a,#f0486b 52%,#5b2a86)}.art1{background:linear-gradient(160deg,#5fd0d8,#2f7fd0 52%,#1f2f78)}.art2{background:linear-gradient(160deg,#f6cf7a,#d4785f 52%,#4b2d52)}
-.artbg{position:absolute;left:-60px;top:-60px;width:1144px;height:674px}.artdim{position:absolute;left:0;top:0;width:1024px;height:600px;background:rgba(0,0,0,.42)}
-.trk{height:7px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}.trk i{display:block;height:7px;background:#fff;opacity:.95}
-.ava{background:linear-gradient(#a7b0c0,#6d7686);color:#fff;text-shadow:none}
-.row{border-bottom:1px solid rgba(128,136,150,.35)!important}.row:last-child{border-bottom:0!important}.row:active{background:rgba(128,136,150,.25)}
-.day .dkey{background:rgba(255,255,255,.50)}.night .dkey{background:rgba(255,255,255,.15)}
-.dkey,.cbtn{box-shadow:inset 1px 1px 1px -.4px rgba(255,255,255,.8),inset -1px -1px 1px -.4px rgba(255,255,255,.45)}
-.cbtn.key{background:rgba(255,255,255,.22)!important;color:#fff!important}.cbtn.on{background:#fff!important;color:#0a0f18!important}
-svg[data-end]{transform:rotate(135deg)}
-.pdock{background:rgba(255,255,255,.28);box-shadow:inset 1px 1px 1px -.4px rgba(255,255,255,.8),inset -1px -1px 1px -.4px rgba(255,255,255,.45)}
-.ph .card{-webkit-backdrop-filter:none;backdrop-filter:none}.day .ph .card{background:rgba(255,255,255,.72)}.night .ph .card{background:rgba(255,255,255,.16)}
-.day .ph{background:linear-gradient(165deg,#7cc4ff,#b9a4ff 52%,#ffb59a)!important}.night .ph{background:linear-gradient(165deg,#12306f,#4a2a82 55%,#8a345c)!important}
-.spin{width:38px;height:38px;border-radius:50%;border:4px solid currentColor;border-right-color:transparent;box-sizing:border-box;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-/* ---- touch ---- */
-.tap{transition:transform .38s cubic-bezier(.3,1.6,.5,1),filter .2s;-webkit-tap-highlight-color:transparent}.tap:active{transform:scale(.92);filter:brightness(.88);transition-duration:.09s}
-.flying{position:absolute;left:0;top:0;width:1024px;height:600px;overflow:hidden;pointer-events:none;z-index:5}
-
-/* ---- Apple colors and lists ---- */
-.day .tint .dim,.day .card .dim{color:rgba(20,22,30,.72)}.night .tint .dim,.night .card .dim{color:rgba(235,238,248,.72)}
-.sec{color:rgba(255,255,255,.68)}.trk{height:6px;border-radius:3px}.trk i{height:6px;border-radius:3px}
-.trk2{border-radius:2px;overflow:hidden}.trk2 i{display:block;height:4px;border-radius:2px;background:currentColor;opacity:.85}.day .trk2{background:rgba(20,22,30,.18)}.night .trk2{background:rgba(255,255,255,.24)}
-.row{border:0!important}.cellx{border-bottom:1px solid rgba(60,60,67,.24)}.night .cellx{border-bottom-color:rgba(235,235,245,.2)}.row:last-child .cellx{border-bottom:0}
-.tintc{color:#248a3d;display:flex}.night .tintc{color:#30d158}
-.day .fill{background:rgba(118,118,128,.18)!important}.night .fill{background:rgba(118,118,128,.42)!important}.night .fill[style*="007aff"]{color:#0a84ff!important}
-.day .legal{color:rgba(0,0,0,.72);text-shadow:0 0 3px #fff,0 0 3px #fff}.night .legal{color:rgba(255,255,255,.75);text-shadow:0 0 3px #000,0 0 3px #000}
-.dkey,.cbtn{box-shadow:none}
-
-.veil{position:absolute;left:0;top:0;width:1024px;height:600px}.day .veil{background:rgba(242,242,247,.62)}.night .veil{background:rgba(0,0,0,.25)}
-.scr[data-k="music"] .card{color:#fff!important}
-button[aria-label="End call on iPhone"]{background:#ff3b30!important}
-
-/* ---- entrance ---- */
-#three{transition:opacity .6s,visibility 0s,transform .9s cubic-bezier(.4,0,.1,1)}#three.away{visibility:hidden;transition:opacity .6s,visibility 0s .6s,transform .9s cubic-bezier(.4,0,.1,1)}#three.intro{transform:translate(-92px,44px) scale(1.14);pointer-events:none}
-#start:disabled{color:rgba(255,255,255,.55);cursor:default;font-weight:400}
-
-/* ---- search, tabs, calls ---- */
-.sheet{position:absolute;left:0;top:0;width:1024px;height:600px}.day .sheet{background:rgba(242,242,247,.94)}.night .sheet{background:rgba(12,13,18,.94)}
-.day .hit{background:#fff}.night .hit{background:#2c2c2e}.sheet~.card,.sheet~* .dim{--lit:1}.day .sheet~.card{background:#fff}.night .sheet~.card{background:#2c2c2e}
-.day .hit .dim,.day .sheet~.card .dim,.day .scr>.dim{color:rgba(60,60,67,.74)}.night .hit .dim,.night .sheet~.card .dim,.night .scr>.dim{color:rgba(235,235,245,.68)}
-.day .kb{background:#d1d4db}.night .kb{background:#1c1c1e}.kb{animation:up .32s cubic-bezier(.22,1,.36,1)}@keyframes up{from{transform:translateY(100%)}}
-.day .kkey{background:#fff;color:#000;box-shadow:0 1px 0 rgba(0,0,0,.3)}.night .kkey{background:#6b6b70;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.5)}.day .kkey.alt{background:#abb0bc}.night .kkey.alt{background:#464649}.kkey.blue{background:#007aff!important;color:#fff!important}.kkey:active{filter:brightness(.8)}
-.caret{width:2px;height:24px;margin:0 2px;border-radius:1px;background:#007aff;animation:blink 1.06s steps(2,jump-none) infinite}@keyframes blink{to{opacity:0}}
-.tab.sel{color:#0062cc}.night .tab.sel{color:#4da3ff}.day .tab.sel{background:rgba(255,255,255,.6)}.night .tab.sel{background:rgba(255,255,255,.16)}
-.day .missed{color:#d70015}.night .missed{color:#ff6961}.lhead{opacity:.7}
-.callveil{position:absolute;left:0;top:0;width:1024px;height:600px;background:rgba(10,14,26,.5)}
-.turn{background:#1c1c1e;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.25)}
-.row.now{background:rgba(128,136,150,.25)}.scr[data-k="music"] .card .dim{color:rgba(255,255,255,.7)}
-::-webkit-scrollbar{width:0;height:0}
-.day .tab.sel{color:#0062cc!important}.night .tab.sel{color:#4da3ff!important}
-#under{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-.andr{position:absolute;inset:0;font-family:Roboto,"Segoe UI",sans-serif;text-align:left}.day .andr{background:#fff;color:#202124}.night .andr{background:#202124;color:#e8eaed}.day .anote{color:#5f6368}.night .anote{color:#9aa0a6}
-#three.moving{pointer-events:none}
-
-/* ---- iOS 26: clearer glass, floating keyboard, glass keys and call buttons ---- */
-.trk2{border-radius:3px}.trk2 i{height:6px;border-radius:3px}
-.trk,.trk i{height:8px;border-radius:4px}
-.kb{border-radius:30px 30px 0 0;box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}.day .kb{background:rgba(214,217,225,.96)}.night .kb{background:rgba(38,39,44,.98);box-shadow:inset 0 1px 1px rgba(255,255,255,.22)}
-.kkey{box-shadow:none!important}.night .kkey{background:#606168}.night .kkey.alt{background:#45464c}.day .kkey.alt{background:#b9bec9}
-.hit{border-radius:22px!important}
-.dkey,.cbtn{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 1.2px 1.2px 1px -.4px rgba(255,255,255,.9),inset -1.2px -1.2px 1px -.4px rgba(255,255,255,.55)!important}
-.day .dkey{background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.4))}.callveil~* .dkey,.night .dkey{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.1))}
-.tab.sel{box-shadow:inset 1px 1px 1px -.4px rgba(255,255,255,.9),inset -1px -1px 1px -.4px rgba(255,255,255,.6)}
-.dot{width:10px;height:10px;border-radius:50%;background:#8e8e93}.dot.on{background:#34c759}
-.artx{background:linear-gradient(160deg,#a9afba,#6f7683 52%,#4a505c)}
-.pg{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .2s}.pg.on{opacity:.9}.pages{scrollbar-width:none;-webkit-user-select:none;user-select:none}
-.lift{position:absolute;left:0;top:23px;width:1024px;height:554px;pointer-events:none}.lift>*{pointer-events:auto}
-.sysbar{display:none!important}
-.cp{position:absolute;inset:0;color:#fff;background:radial-gradient(90% 120% at 85% 0,#3b5bd6 0,#25296e 42%,#0d0f24 100%)}.cpside{background:rgba(8,9,20,.55);border-right:1px solid rgba(255,255,255,.1)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .glass > img {
+    display: none;
+  }
+  .day .card,
+  .day .tint {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, .42),
+        rgba(255, 255, 255, .26));
+    color: #0a0f18;
+  }
+  .night .card,
+  .night .tint {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, .13),
+        rgba(255, 255, 255, .06));
+    color: #fff;
+  }
+  .card,
+  .tint {
+    -webkit-backdrop-filter: blur(7px) saturate(1.7);
+    backdrop-filter: blur(7px) saturate(1.7);
+  }
+}
+.card,
+.tint {
+  border: 0;
+  box-shadow:
+    inset 0 0 0 .5px rgba(255, 255, 255, .30),
+    inset 1.2px 1.2px 1px -.4px rgba(255, 255, 255, .95),
+    inset -1.2px -1.2px 1px -.4px rgba(255, 255, 255, .65),
+    inset 0 0 14px rgba(255, 255, 255, .16);
+}
+.card {
+  box-shadow:
+    inset 0 0 0 .5px rgba(255, 255, 255, .30),
+    inset 1.2px 1.2px 1px -.4px rgba(255, 255, 255, .95),
+    inset -1.2px -1.2px 1px -.4px rgba(255, 255, 255, .65),
+    inset 0 0 14px rgba(255, 255, 255, .16),
+    0 8px 26px rgba(0, 0, 0, .20);
+}
+.night .card,
+.night .tint {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+.day .tint .dim,
+.day .card .dim {
+  color: #27303c;
+}
+.night .tint .dim,
+.night .card .dim {
+  color: #d5dbe5;
+}
+.day .tint[data-lens^="992x"] {
+  --lit:1.22;
+}
+.day .card,
+.day .tint[data-lens^="208x"] {
+  --lit:.97;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .30),
+      rgba(255, 255, 255, .14));
+}
+button[aria-label="End call on iPhone"] svg {
+  transform: rotate(135deg);
+}
+.tint {
+  box-shadow:
+    inset 0 0 0 .6px rgba(255, 255, 255, .45),
+    inset 1.6px 1.6px 1.200px -.4px #fff,
+    inset -1.6px -1.6px 1.200px -.4px rgba(255, 255, 255, .85),
+    inset 0 0 16px rgba(255, 255, 255, .2);
+}
+.scr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+  overflow: hidden;
+  background: #0b0f17;
+}
+.day .scr {
+  color: #0a0f18;
+}
+.night .scr,
+.scr .wtxt {
+  color: #fff;
+}
+.wtxt {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .45);
+}
+.seg {
+  background: transparent;
+  transition: background .25s, color .25s;
+}
+.day .seg.on {
+  background: rgba(255, 255, 255, .85) !important;
+  color: #0a0f18 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+.night .seg.on {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #fff !important;
+}
+.seg.off {
+  background: transparent !important;
+  color: inherit !important;
+}
+.art0 {
+  background:
+    linear-gradient(
+      160deg,
+      #ff9a5a,
+      #f0486b 52%,
+      #5b2a86);
+}
+.art1 {
+  background:
+    linear-gradient(
+      160deg,
+      #5fd0d8,
+      #2f7fd0 52%,
+      #1f2f78);
+}
+.art2 {
+  background:
+    linear-gradient(
+      160deg,
+      #f6cf7a,
+      #d4785f 52%,
+      #4b2d52);
+}
+.artbg {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 1144px;
+  height: 674px;
+}
+.artdim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+  background: rgba(0, 0, 0, .42);
+}
+.trk {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .28);
+  overflow: hidden;
+}
+.trk i {
+  display: block;
+  height: 7px;
+  background: #fff;
+  opacity: .95;
+}
+.ava {
+  background: linear-gradient(#a7b0c0, #6d7686);
+  color: #fff;
+  text-shadow: none;
+}
+.row {
+  border-bottom: 1px solid rgba(128, 136, 150, .35) !important;
+}
+.row:last-child {
+  border-bottom: 0 !important;
+}
+.row:active {
+  background: rgba(128, 136, 150, .25);
+}
+.day .dkey {
+  background: rgba(255, 255, 255, .50);
+}
+.night .dkey {
+  background: rgba(255, 255, 255, .15);
+}
+.dkey,
+.cbtn {
+  box-shadow: inset 1px 1px 1px -.4px rgba(255, 255, 255, .8), inset -1px -1px 1px -.4px rgba(255, 255, 255, .45);
+}
+.cbtn.key {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #fff !important;
+}
+.cbtn.on {
+  background: #fff !important;
+  color: #0a0f18 !important;
+}
+svg[data-end] {
+  transform: rotate(135deg);
+}
+.pdock {
+  background: rgba(255, 255, 255, .28);
+  box-shadow: inset 1px 1px 1px -.4px rgba(255, 255, 255, .8), inset -1px -1px 1px -.4px rgba(255, 255, 255, .45);
+}
+.ph .card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.day .ph .card {
+  background: rgba(255, 255, 255, .72);
+}
+.night .ph .card {
+  background: rgba(255, 255, 255, .16);
+}
+.day .ph {
+  background:
+    linear-gradient(
+      165deg,
+      #7cc4ff,
+      #b9a4ff 52%,
+      #ffb59a) !important;
+}
+.night .ph {
+  background:
+    linear-gradient(
+      165deg,
+      #12306f,
+      #4a2a82 55%,
+      #8a345c) !important;
+}
+.spin {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 4px solid currentColor;
+  border-right-color: transparent;
+  box-sizing: border-box;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tap {
+  transition: transform .38s cubic-bezier(.3, 1.6, .5, 1), filter .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tap:active {
+  transform: scale(.92);
+  filter: brightness(.88);
+  transition-duration: .09s;
+}
+.flying {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.day .tint .dim,
+.day .card .dim {
+  color: rgba(20, 22, 30, .72);
+}
+.night .tint .dim,
+.night .card .dim {
+  color: rgba(235, 238, 248, .72);
+}
+.sec {
+  color: rgba(255, 255, 255, .68);
+}
+.trk {
+  height: 6px;
+  border-radius: 3px;
+}
+.trk i {
+  height: 6px;
+  border-radius: 3px;
+}
+.trk2 {
+  border-radius: 2px;
+  overflow: hidden;
+}
+.trk2 i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .85;
+}
+.day .trk2 {
+  background: rgba(20, 22, 30, .18);
+}
+.night .trk2 {
+  background: rgba(255, 255, 255, .24);
+}
+.row {
+  border: 0 !important;
+}
+.cellx {
+  border-bottom: 1px solid rgba(60, 60, 67, .24);
+}
+.night .cellx {
+  border-bottom-color: rgba(235, 235, 245, .2);
+}
+.row:last-child .cellx {
+  border-bottom: 0;
+}
+.tintc {
+  color: #248a3d;
+  display: flex;
+}
+.night .tintc {
+  color: #30d158;
+}
+.day .fill {
+  background: rgba(118, 118, 128, .18) !important;
+}
+.night .fill {
+  background: rgba(118, 118, 128, .42) !important;
+}
+.night .fill[style*="007aff"] {
+  color: #0a84ff !important;
+}
+.day .legal {
+  color: rgba(0, 0, 0, .72);
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+.night .legal {
+  color: rgba(255, 255, 255, .75);
+  text-shadow: 0 0 3px #000, 0 0 3px #000;
+}
+.dkey,
+.cbtn {
+  box-shadow: none;
+}
+.veil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+}
+.day .veil {
+  background: rgba(242, 242, 247, .62);
+}
+.night .veil {
+  background: rgba(0, 0, 0, .25);
+}
+.scr[data-k=music] .card {
+  color: #fff !important;
+}
+button[aria-label="End call on iPhone"] {
+  background: #ff3b30 !important;
+}
+#three {
+  transition:
+    opacity .6s,
+    visibility 0s,
+    transform .9s cubic-bezier(.4, 0, .1, 1);
+}
+#three.away {
+  visibility: hidden;
+  transition:
+    opacity .6s,
+    visibility 0s .6s,
+    transform .9s cubic-bezier(.4, 0, .1, 1);
+}
+#three.intro {
+  transform: translate(-92px, 44px) scale(1.14);
+  pointer-events: none;
+}
+#start:disabled {
+  color: rgba(255, 255, 255, .55);
+  cursor: default;
+  font-weight: 400;
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+}
+.day .sheet {
+  background: rgba(242, 242, 247, .94);
+}
+.night .sheet {
+  background: rgba(12, 13, 18, .94);
+}
+.day .hit {
+  background: #fff;
+}
+.night .hit {
+  background: #2c2c2e;
+}
+.sheet ~ .card,
+.sheet ~ * .dim {
+  --lit:1;
+}
+.day .sheet ~ .card {
+  background: #fff;
+}
+.night .sheet ~ .card {
+  background: #2c2c2e;
+}
+.day .hit .dim,
+.day .sheet ~ .card .dim,
+.day .scr > .dim {
+  color: rgba(60, 60, 67, .74);
+}
+.night .hit .dim,
+.night .sheet ~ .card .dim,
+.night .scr > .dim {
+  color: rgba(235, 235, 245, .68);
+}
+.day .kb {
+  background: #d1d4db;
+}
+.night .kb {
+  background: #1c1c1e;
+}
+.kb {
+  animation: up .32s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.day .kkey {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+}
+.night .kkey {
+  background: #6b6b70;
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .5);
+}
+.day .kkey.alt {
+  background: #abb0bc;
+}
+.night .kkey.alt {
+  background: #464649;
+}
+.kkey.blue {
+  background: #007aff !important;
+  color: #fff !important;
+}
+.kkey:active {
+  filter: brightness(.8);
+}
+.caret {
+  width: 2px;
+  height: 24px;
+  margin: 0 2px;
+  border-radius: 1px;
+  background: #007aff;
+  animation: blink 1.06s steps(2, jump-none) infinite;
+}
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+.tab.sel {
+  color: #0062cc;
+}
+.night .tab.sel {
+  color: #4da3ff;
+}
+.day .tab.sel {
+  background: rgba(255, 255, 255, .6);
+}
+.night .tab.sel {
+  background: rgba(255, 255, 255, .16);
+}
+.day .missed {
+  color: #d70015;
+}
+.night .missed {
+  color: #ff6961;
+}
+.lhead {
+  opacity: .7;
+}
+.callveil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 600px;
+  background: rgba(10, 14, 26, .5);
+}
+.turn {
+  background: #1c1c1e;
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .25);
+}
+.row.now {
+  background: rgba(128, 136, 150, .25);
+}
+.scr[data-k=music] .card .dim {
+  color: rgba(255, 255, 255, .7);
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.day .tab.sel {
+  color: #0062cc !important;
+}
+.night .tab.sel {
+  color: #4da3ff !important;
+}
+#under {
+  -webkit-mask-image: linear-gradient(#000 84%, transparent);
+  mask-image: linear-gradient(#000 84%, transparent);
+}
+.andr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  font-family:
+    Roboto,
+    "Segoe UI",
+    sans-serif;
+  text-align: left;
+}
+.day .andr {
+  background: #fff;
+  color: #202124;
+}
+.night .andr {
+  background: #202124;
+  color: #e8eaed;
+}
+.day .anote {
+  color: #5f6368;
+}
+.night .anote {
+  color: #9aa0a6;
+}
+#three.moving {
+  pointer-events: none;
+}
+.trk2 {
+  border-radius: 3px;
+}
+.trk2 i {
+  height: 6px;
+  border-radius: 3px;
+}
+.trk,
+.trk i {
+  height: 8px;
+  border-radius: 4px;
+}
+.kb {
+  border-radius: 30px 30px 0 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7);
+}
+.day .kb {
+  background: rgba(214, 217, 225, .96);
+}
+.night .kb {
+  background: rgba(38, 39, 44, .98);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22);
+}
+.kkey {
+  box-shadow: none !important;
+}
+.night .kkey {
+  background: #606168;
+}
+.night .kkey.alt {
+  background: #45464c;
+}
+.day .kkey.alt {
+  background: #b9bec9;
+}
+.hit {
+  border-radius: 22px !important;
+}
+.dkey,
+.cbtn {
+  box-shadow:
+    inset 0 0 0 .5px rgba(255, 255, 255, .28),
+    inset 1.2px 1.2px 1px -.4px rgba(255, 255, 255, .9),
+    inset -1.2px -1.2px 1px -.4px rgba(255, 255, 255, .55) !important;
+}
+.day .dkey {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, .72),
+      rgba(255, 255, 255, .4));
+}
+.callveil ~ * .dkey,
+.night .dkey {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, .24),
+      rgba(255, 255, 255, .1));
+}
+.tab.sel {
+  box-shadow: inset 1px 1px 1px -.4px rgba(255, 255, 255, .9), inset -1px -1px 1px -.4px rgba(255, 255, 255, .6);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+.dot.on {
+  background: #34c759;
+}
+.artx {
+  background:
+    linear-gradient(
+      160deg,
+      #a9afba,
+      #6f7683 52%,
+      #4a505c);
+}
+.pg {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .3;
+  transition: opacity .2s;
+}
+.pg.on {
+  opacity: .9;
+}
+.pages {
+  scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lift {
+  position: absolute;
+  left: 0;
+  top: 23px;
+  width: 1024px;
+  height: 554px;
+  pointer-events: none;
+}
+.lift > * {
+  pointer-events: auto;
+}
+.sysbar {
+  display: none !important;
+}
+.cp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: #fff;
+  background:
+    radial-gradient(
+      90% 120% at 85% 0,
+      #3b5bd6 0,
+      #25296e 42%,
+      #0d0f24 100%);
+}
+.cpside {
+  background: rgba(8, 9, 20, .55);
+  border-right: 1px solid rgba(255, 255, 255, .1);
+}
