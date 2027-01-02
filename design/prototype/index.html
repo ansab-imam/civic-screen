@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Civic screen</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="proto.css?v=mydfymb4"><script src="glass.js?v=mydfymb4"></script><script src="run.js?v=mydfymb4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="proto.css?v=myej0l3s"><script src="glass.js?v=myej0l3s"></script><script src="run.js?v=myej0l3s"></script>
 </head>
 <body>
 <div id="room"><div id="bezel"><div id="panel"><x-dc>
@@ -25,7 +25,7 @@ button:focus-visible{outline:4px solid #0a84ff;outline-offset:2px}
 .rise{animation:rise 1.4s ease-out}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
 .day .ph{background:linear-gradient(165deg,#bfe0ff,#e9d8ff 55%,#ffd9c4)}.night .ph{background:linear-gradient(165deg,#14295e,#3a2468 55%,#6b2b52)}.glass{box-shadow:0 14px 34px rgba(0,0,0,.32)}.day .tint{background:linear-gradient(rgba(255,255,255,.80),rgba(244,247,250,.70));box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);color:#0b1420}.day .tint .dim{color:#39434f}.night .tint{background:linear-gradient(rgba(34,40,52,.62),rgba(14,17,24,.72));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);color:#f5f7fa}.night .tint .dim{color:#b9c2cf}</style>
-<link rel="stylesheet" href="ios.css?v=mydfymb4"></helmet>
+<link rel="stylesheet" href="ios.css?v=myej0l3s"></helmet>
 <div class="{{ theme }}" style="width: 1024px; height: 600px; box-sizing: border-box; position: relative; overflow: hidden; font-family: -apple-system, 'SF Pro Display', Inter, sans-serif; font-weight: 400; font-variant-numeric: tabular-nums; user-select: none">
 <div style="position: absolute; left: 0; top: 0; width: 1024px; height: 600px; overflow: hidden">
 <sc-if value="{{ isDay }}" hint-placeholder-val="{{ true }}"><img src="assets/r-bg-day.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1024px; height: 600px"></sc-if><sc-if value="{{ isNight }}" hint-placeholder-val="{{ false }}"><img src="assets/r-bg-night.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 1024px; height: 600px"></sc-if>
@@ -41,67 +41,234 @@ button:focus-visible{outline:4px solid #0a84ff;outline-offset:2px}
 <sc-if value="{{ isSleep }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Screen is off. Tap to turn on" onClick="{{ goHome }}" style="border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; position: absolute; left: 0; top: 0; width: 1024px; height: 600px; background: #000000"></button></sc-if>
 </div>
 </x-dc><div id="three"><canvas id="under" width="840" height="426"></canvas><iframe id="car" title="Your Civic in 3D. Drag to turn it" allow="autoplay"></iframe><canvas id="over" width="840" height="426"></canvas></div><button id="start" type="button">Start the car</button></div></div></div><div id="tools"><button type="button" data-do="restart">Restart car</button><span class="seg"><button type="button" data-mode="auto" class="sel">Auto</button><button type="button" data-mode="day">Day</button><button type="button" data-mode="night">Night</button></span><button type="button" data-do="drive">Drive</button><button type="button" data-do="iphone">Disconnect iPhone</button><button type="button" data-do="full">Full screen</button><span id="cred">3D car: Nieve5677, CC BY. Car photo: NaBUru38, CC BY 3.0. Hangar: NASA Goddard, CC BY 2.0. Map: OpenStreetMap.</span></div>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":600}}'>
-const APPS = [{"name":"Phone","bg":"linear-gradient(#67f07d,#0fbf31)","v":"call","d":"M6.6 3.2L9.4 3a1 1 0 0 1 1 .7l1 3.400a1 1 0 0 1-.3 1L9.200 9.800a11 11 0 0 0 5 5l1.700-1.900a1 1 0 0 1 1-.3l3.400 1a1 1 0 0 1 .7 1l-.2 2.800c-.1 1.700-1.300 2.800-3 2.700C10.600 19.700 4.300 13.400 3.900 6.200C3.800 4.500 4.900 3.300 6.600 3.200Z","fill":"currentColor","stroke":"none"},{"name":"Messages","bg":"linear-gradient(#67f07d,#0fbf31)","v":"chat","d":"M12 3.500C6.700 3.500 2.500 7 2.500 11.300c0 2.500 1.400 4.700 3.600 6.100c0 1.300-.6 2.400-1.600 3.300c1.900 0 3.600-.7 4.900-1.800c.8.200 1.700.3 2.600.3c5.300 0 9.500-3.500 9.500-7.900S17.300 3.500 12 3.500Z","fill":"currentColor","stroke":"none"},{"name":"WhatsApp","bg":"linear-gradient(#5ff07a,#12b53c)","v":"chat","d":"M3.500 20.500l1.200-4.300A8.600 8.600 0 1 1 8 19.400ZM9 8.200c-.9.900-.8 2.300 1 4.200s3.400 2.300 4.500 1.300l.5-1-2-1.100-.9.900c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-.9-2Z","fill":"none","stroke":"currentColor"},{"name":"Spotify","bg":"linear-gradient(#1ed760,#128a3c)","v":"play","d":"M5 9c5-1.600 10-1.200 14.500 1M6 13c4.200-1.200 8.300-.9 12 1M7 16.700c3.300-.9 6.500-.6 9.500.8","fill":"none","stroke":"currentColor"},{"name":"Facebook","bg":"linear-gradient(#2a9bff,#0a5fe0)","v":"feed","d":"M13.600 21.500v-8h2.800l.5-3.400h-3.300V8c0-1 .4-1.800 1.900-1.800h1.600V3.300c-.5-.1-1.400-.2-2.400-.2c-2.700 0-4.400 1.600-4.400 4.500v2.500H7.200v3.400h3.100v8Z","fill":"currentColor","stroke":"none"},{"name":"Instagram","bg":"linear-gradient(35deg,#fdb844,#f0443a 38%,#c32aa3 68%,#6a3fd6)","v":"feed","d":"M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500ZM12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8ZM16.800 7.200h.01","fill":"none","stroke":"currentColor"},{"name":"YouTube","bg":"linear-gradient(#ff3b30,#d80f14)","v":"feed","d":"M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5ZM10 8.500v7l6-3.500Z","fill":"currentColor","stroke":"none"},{"name":"Maps","bg":"linear-gradient(140deg,#41cf6b,#1a8cff 55%)","v":"other","d":"M20.500 3.500L3.500 10.800l7.400 2.300 2.300 7.400Z","fill":"currentColor","stroke":"none"},{"name":"Photos","bg":"linear-gradient(140deg,#ffb52e,#f25c54 50%,#8a5cf0)","v":"other","d":"M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM5 17h14l-5-7-3.500 4.500L8 12ZM8 9.500a1.500 1.500 0 1 0 0-3a1.500 1.500 0 0 0 0 3Z","fill":"currentColor","stroke":"none"},{"name":"Camera","bg":"linear-gradient(#a3a7b0,#5b5f68)","v":"other","d":"M8.500 5.500L10 3.500h4l1.500 2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.500a2 2 0 0 1 2-2ZM12 17a4 4 0 1 0 0-8a4 4 0 0 0 0 8Z","fill":"currentColor","stroke":"none"},{"name":"Safari","bg":"linear-gradient(#37b6ff,#0a6df0)","v":"other","d":"M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18ZM15.500 8.500l-2 5-5 2 2-5Z","fill":"none","stroke":"currentColor"},{"name":"Settings","bg":"linear-gradient(#a3a7b0,#5b5f68)","v":"other","d":"M12 15.500a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7ZM12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100","fill":"none","stroke":"currentColor"}];
-const SONGS = [['Canal Road', 'Sample artist'], ['Monsoon Drive', 'Sample artist'], ['Late Checkout', 'Sample artist']];
-const PEOPLE = ['Ahmed', 'Ali', 'Ammi', 'Abbu', 'Bilal', 'Fatima', 'Hamza', 'Hassan', 'Maryam', 'Omar', 'Sana', 'Usman', 'Zain'].sort();
-const PLACES = ['Badshahi Mosque', 'Emporium Mall', 'Gaddafi Stadium', 'Lahore Airport', 'Lahore Fort', 'Liberty Market', 'Minar-e-Pakistan', 'Packages Mall', 'Shalimar Gardens'];
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":600}}'>var __defProp = Object.defineProperty;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+const APPS = [{ "name": "Phone", "bg": "linear-gradient(#67f07d,#0fbf31)", "v": "call", "d": "M6.6 3.2L9.4 3a1 1 0 0 1 1 .7l1 3.400a1 1 0 0 1-.3 1L9.200 9.800a11 11 0 0 0 5 5l1.700-1.900a1 1 0 0 1 1-.3l3.400 1a1 1 0 0 1 .7 1l-.2 2.800c-.1 1.700-1.300 2.800-3 2.700C10.600 19.700 4.300 13.400 3.900 6.200C3.800 4.500 4.900 3.300 6.600 3.200Z", "fill": "currentColor", "stroke": "none" }, { "name": "Messages", "bg": "linear-gradient(#67f07d,#0fbf31)", "v": "chat", "d": "M12 3.500C6.700 3.500 2.500 7 2.500 11.300c0 2.500 1.400 4.700 3.600 6.100c0 1.300-.6 2.400-1.600 3.300c1.900 0 3.600-.7 4.900-1.800c.8.200 1.700.3 2.600.3c5.300 0 9.500-3.500 9.500-7.900S17.300 3.500 12 3.500Z", "fill": "currentColor", "stroke": "none" }, { "name": "WhatsApp", "bg": "linear-gradient(#5ff07a,#12b53c)", "v": "chat", "d": "M3.500 20.500l1.200-4.300A8.600 8.600 0 1 1 8 19.400ZM9 8.200c-.9.900-.8 2.300 1 4.200s3.400 2.300 4.500 1.300l.5-1-2-1.100-.9.900c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-.9-2Z", "fill": "none", "stroke": "currentColor" }, { "name": "Spotify", "bg": "linear-gradient(#1ed760,#128a3c)", "v": "play", "d": "M5 9c5-1.600 10-1.200 14.500 1M6 13c4.200-1.200 8.300-.9 12 1M7 16.700c3.300-.9 6.500-.6 9.500.8", "fill": "none", "stroke": "currentColor" }, { "name": "Facebook", "bg": "linear-gradient(#2a9bff,#0a5fe0)", "v": "feed", "d": "M13.600 21.500v-8h2.800l.5-3.400h-3.300V8c0-1 .4-1.800 1.900-1.800h1.600V3.300c-.5-.1-1.400-.2-2.400-.2c-2.700 0-4.400 1.600-4.400 4.500v2.500H7.200v3.400h3.100v8Z", "fill": "currentColor", "stroke": "none" }, { "name": "Instagram", "bg": "linear-gradient(35deg,#fdb844,#f0443a 38%,#c32aa3 68%,#6a3fd6)", "v": "feed", "d": "M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500ZM12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8ZM16.800 7.200h.01", "fill": "none", "stroke": "currentColor" }, { "name": "YouTube", "bg": "linear-gradient(#ff3b30,#d80f14)", "v": "feed", "d": "M4.500 5h15A2.500 2.500 0 0 1 22 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 16.500v-9A2.500 2.500 0 0 1 4.500 5ZM10 8.500v7l6-3.500Z", "fill": "currentColor", "stroke": "none" }, { "name": "Maps", "bg": "linear-gradient(140deg,#41cf6b,#1a8cff 55%)", "v": "other", "d": "M20.500 3.500L3.500 10.800l7.400 2.300 2.300 7.400Z", "fill": "currentColor", "stroke": "none" }, { "name": "Photos", "bg": "linear-gradient(140deg,#ffb52e,#f25c54 50%,#8a5cf0)", "v": "other", "d": "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM5 17h14l-5-7-3.500 4.500L8 12ZM8 9.500a1.500 1.500 0 1 0 0-3a1.500 1.500 0 0 0 0 3Z", "fill": "currentColor", "stroke": "none" }, { "name": "Camera", "bg": "linear-gradient(#a3a7b0,#5b5f68)", "v": "other", "d": "M8.500 5.500L10 3.500h4l1.500 2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.500a2 2 0 0 1 2-2ZM12 17a4 4 0 1 0 0-8a4 4 0 0 0 0 8Z", "fill": "currentColor", "stroke": "none" }, { "name": "Safari", "bg": "linear-gradient(#37b6ff,#0a6df0)", "v": "other", "d": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18ZM15.500 8.500l-2 5-5 2 2-5Z", "fill": "none", "stroke": "currentColor" }, { "name": "Settings", "bg": "linear-gradient(#a3a7b0,#5b5f68)", "v": "other", "d": "M12 15.500a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7ZM12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100", "fill": "none", "stroke": "currentColor" }];
+const SONGS = [["Canal Road", "Sample artist"], ["Monsoon Drive", "Sample artist"], ["Late Checkout", "Sample artist"]];
+const PEOPLE = ["Ahmed", "Ali", "Ammi", "Abbu", "Bilal", "Fatima", "Hamza", "Hassan", "Maryam", "Omar", "Sana", "Usman", "Zain"].sort();
+const PLACES = ["Badshahi Mosque", "Emporium Mall", "Gaddafi Stadium", "Lahore Airport", "Lahore Fort", "Liberty Market", "Minar-e-Pakistan", "Packages Mall", "Shalimar Gardens"];
 const WELCOME = "Hey Ansab, we're ready to take off. Please fasten your seatbelt";
 class Component extends DCLogic {
-  state = { tab: 'fav', q: '', kb: '', place: '', drive: false, pad: false, list: false, speed: 0, km: 0, car: { live: false, temp: 88, volt: 14.1, load: 21, air: 24, kml: 13.5, codes: [] }, ph: true, want: '', page: 0, tried: '', stage: 'sleep', mode: 'auto', sat: false, play: true, song: 0, num: '', callee: '', app: '', view: 'home', link: true, muted: false, spk: true, from: 'home', c0: Date.now(), t0: Date.now() - 1452000, now: Date.now() };
-  componentDidMount() { this.tick = setInterval(() => this.setState((z) => { const now = Date.now(); return { now, km: z.km + z.speed * Math.min(5000, Math.max(0, now - z.now)) / 3600000 }; }), 1000); }
-  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.wait); }
-  phone(on) { const at = this.state.stage; this.setState({ ph: on }); if (!on && ['call', 'calling', 'music', 'phone'].includes(at)) this.go(at === 'calling' ? 'call' : at); if (on && at === 'away') this.state.want === 'phone' ? this.mirror() : this.go(this.state.want); }
-  type(k) { if (!this.state.kb) return; this.setState((z) => ({ q: k === 'Backspace' ? z.q.slice(0, -1) : (z.q + k).replace(/^ /, '').slice(0, 24) })); }
-  go(stage, more) { clearTimeout(this.wait); more = { kb: '', q: '', pad: false, ...more }; if (!this.state.ph && ['call', 'calling', 'music', 'phone'].includes(stage)) { more = { want: stage }; stage = 'away'; } this.setState({ stage, ...more }); }
-  mirror() { this.go('phone', { link: false, view: 'home', app: '' }); this.wait = setTimeout(() => this.setState({ link: true }), 1300); }
+  constructor() {
+    super(...arguments);
+    __publicField(this, "state", { tab: "fav", q: "", kb: "", place: "", drive: false, pad: false, list: false, speed: 0, km: 0, car: { live: false, temp: 88, volt: 14.1, load: 21, air: 24, kml: 13.5, codes: [] }, ph: true, want: "", page: 0, tried: "", stage: "sleep", mode: "auto", sat: false, play: true, song: 0, num: "", callee: "", app: "", view: "home", link: true, muted: false, spk: true, from: "home", c0: Date.now(), t0: Date.now() - 1452e3, now: Date.now() });
+  }
+  componentDidMount() {
+    this.tick = setInterval(() => this.setState((z) => {
+      const now = Date.now();
+      return { now, km: z.km + z.speed * Math.min(5e3, Math.max(0, now - z.now)) / 36e5 };
+    }), 1e3);
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick);
+    clearTimeout(this.wait);
+  }
+  phone(on) {
+    const at = this.state.stage;
+    this.setState({ ph: on });
+    if (!on && ["call", "calling", "music", "phone"].includes(at)) this.go(at === "calling" ? "call" : at);
+    if (on && at === "away") this.state.want === "phone" ? this.mirror() : this.go(this.state.want);
+  }
+  type(k) {
+    if (!this.state.kb) return;
+    this.setState((z) => ({ q: k === "Backspace" ? z.q.slice(0, -1) : (z.q + k).replace(/^ /, "").slice(0, 24) }));
+  }
+  go(stage, more) {
+    clearTimeout(this.wait);
+    more = { kb: "", q: "", pad: false, ...more };
+    if (!this.state.ph && ["call", "calling", "music", "phone"].includes(stage)) {
+      more = { want: stage };
+      stage = "away";
+    }
+    this.setState({ stage, ...more });
+  }
+  mirror() {
+    this.go("phone", { link: false, view: "home", app: "" });
+    this.wait = setTimeout(() => this.setState({ link: true }), 1300);
+  }
   welcome() {
-    this.go('greet', { km: 0, t0: Date.now(), now: Date.now() });
-    try { const u = new SpeechSynthesisUtterance(WELCOME); u.lang = 'en-US'; u.rate = 1.2; const vo = window.femaleVoice && window.femaleVoice(); if (vo) { u.voice = vo; u.lang = vo.lang; } speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
-    this.wait = setTimeout(() => this.setState((s) => s.stage === 'greet' ? { stage: 'home' } : {}), 6200);
+    this.go("greet", { km: 0, t0: Date.now(), now: Date.now() });
+    try {
+      const u = new SpeechSynthesisUtterance(WELCOME);
+      u.lang = "en-US";
+      u.rate = 1.2;
+      const vo = window.femaleVoice && window.femaleVoice();
+      if (vo) {
+        u.voice = vo;
+        u.lang = vo.lang;
+      }
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch (e) {
+    }
+    this.wait = setTimeout(() => this.setState((s) => s.stage === "greet" ? { stage: "home" } : {}), 6200);
   }
   renderVals() {
-    const s = this.state, d = new Date(s.now), h = (d.getUTCHours() + 5) % 24 /* Pakistan time, whatever the panel's own zone says */;
-    const night = s.mode === 'night' || (s.mode === 'auto' && (h >= 18 || h < 6));
-    const sec = Math.max(0, Math.floor((s.now - s.t0) / 1000)), m = Math.floor(sec / 60), cs = Math.max(0, Math.floor((s.now - s.c0) / 1000));
-    const is = (x) => s.stage === x, v = is('calling') ? 'ring' : s.view;
+    const s = this.state, d = new Date(s.now), h = (d.getUTCHours() + 5) % 24;
+    const night = s.mode === "night" || s.mode === "auto" && (h >= 18 || h < 6);
+    const sec = Math.max(0, Math.floor((s.now - s.t0) / 1e3)), m = Math.floor(sec / 60), cs = Math.max(0, Math.floor((s.now - s.c0) / 1e3));
+    const is = (x) => s.stage === x, v = is("calling") ? "ring" : s.view;
     const song = (k) => () => this.setState((z) => ({ song: (z.song + k + 3) % 3, play: true }));
-    const call = (n) => () => this.go('calling', { callee: n, c0: Date.now(), now: Date.now(), from: s.stage, muted: false });
-    const person = (n) => ({ name: n, ini: n[0], cls: '', call: call(n) }), low = s.q.trim().toLowerCase(), match = (n) => n.toLowerCase().split(/[ -]/).some((w, i, a) => a.slice(i).join(' ').startsWith(low)), found = (s.kb === 'map' ? PLACES : PEOPLE).filter(match).length;
-    const letters = (t) => t.split('').map((n) => ({ n, press: () => this.type(s.q && !s.q.endsWith(' ') ? n.toLowerCase() : n) }));
+    const call = (n) => () => this.go("calling", { callee: n, c0: Date.now(), now: Date.now(), from: s.stage, muted: false });
+    const person = (n) => ({ name: n, ini: n[0], cls: "", call: call(n) }), low = s.q.trim().toLowerCase(), match = (n) => n.toLowerCase().split(/[ -]/).some((w, i, a) => a.slice(i).join(" ").startsWith(low)), found = (s.kb === "map" ? PLACES : PEOPLE).filter(match).length;
+    const letters = (t) => t.split("").map((n) => ({ n, press: () => this.type(s.q && !s.q.endsWith(" ") ? n.toLowerCase() : n) }));
     return {
-      theme: night ? 'night' : 'day', isDay: !night, isNight: night,
-      isHome: is('home'), isMaps: is('maps'), isMusic: is('music'), isCall: is('call'), isCalling: is('calling'), isPhone: is('phone'), pic: !window.live3d, isGreet: is('greet'), isSleep: is('sleep'),
-      time: String(h).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
-      tripTime: m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' m' : m > 0 ? m + ' min' : sec + ' sec', tripKm: s.km.toFixed(1),
-      isSat: s.sat, mapDay: !s.sat && !night, mapNight: !s.sat && night, satLabel: s.sat ? '3D' : 'Satellite', cls3d: s.sat ? 'off' : 'on', clsSat: s.sat ? 'on' : 'off',
-      toggleSat: () => this.setState((z) => ({ sat: !z.sat })), set3d: () => this.setState({ sat: false }), setSat: () => this.setState({ sat: true }),
-      song: s.ph ? SONGS[s.song][0] : 'No music', artist: s.ph ? SONGS[s.song][1] : 'iPhone not connected', prog: s.ph ? '38%' : '0%', phOp: s.ph ? 1 : .35, isAway: is('away'), awayText: { call: 'Turn on Bluetooth on your iPhone to call and see your contacts.', music: 'Turn on Bluetooth on your iPhone to play its music.', phone: 'Turn on Bluetooth and Wi-Fi on your iPhone, or plug in its cable.' }[s.want], playing: s.ph && s.play, paused: !s.ph || !s.play, prev: s.ph ? song(-1) : () => {}, next: s.ph ? song(1) : () => {}, toggle: () => s.ph && this.setState((z) => ({ play: !z.play })),
-      goHome: () => this.go('home'), openMaps: () => this.go('maps'), openMusic: () => this.go('music'), openCall: () => this.go('call'), openPhone: () => (window.Car && window.Car.openCarPlay ? window.Car.openCarPlay() : this.mirror()), isSettings: is('settings'), openSettings: () => (window.Car && window.Car.openSettings ? window.Car.openSettings() : this.go('settings')), isCar: is('car'), openCar: () => this.go('car'), obdDot: s.car.live ? 'dot on' : 'dot', obdText: s.car.live ? 'Scanner connected' : 'Sample values', obdNote: s.car.live ? '' : 'Preview. In the car, these numbers come from the scanner.', carTemp: s.car.temp, carVolt: s.car.volt, carLoad: s.car.load, carAir: s.car.air, carKml: s.speed > 3 ? s.car.kml : '–', carKmlU: s.speed > 3 ? 'km/L' : '', carCodes: s.car.codes.length ? s.car.codes.join(' ') : 'None', isApps: is('apps'), openApps: () => (window.Car && window.Car.openApps ? window.Car.openApps() : this.go('apps', { page: 0, tried: '' })), tryApp: (e) => this.setState({ tried: e.target.closest('button').getAttribute('aria-label') }), appNote: s.tried ? s.tried + ' will open when this runs in your car.' : 'Preview. In the car, your panel\'s own apps show here.', pg0: s.page ? '' : 'on', pg1: s.page ? 'on' : '', sleep: () => this.go('sleep'), replay: () => this.welcome(),
-      phoneHome: () => { if (!is('calling')) this.setState({ view: 'home', app: '' }); },
-      linking: !s.link, linked: s.link, pvHome: v === 'home', pvTitle: v !== 'home' && v !== 'ring', pvChat: v === 'chat', pvCall: v === 'call', pvPlay: v === 'play', pvFeed: v === 'feed', pvOther: v === 'other', pvRing: v === 'ring', appName: s.app,
-      ...Object.fromEntries(APPS.map((a, i) => ['app' + i, () => this.setState({ view: a.v, app: a.name })])), art: 'art art' + (s.ph ? s.song : 'x'), apps: APPS.map((a) => ({ ...a, open: () => this.setState({ view: a.v, app: a.name }) })),
-      favs: ['Ammi', 'Abbu', 'Ahmed', 'Fatima', 'Hassan'].map((n) => person(n)),
+      theme: night ? "night" : "day",
+      isDay: !night,
+      isNight: night,
+      isHome: is("home"),
+      isMaps: is("maps"),
+      isMusic: is("music"),
+      isCall: is("call"),
+      isCalling: is("calling"),
+      isPhone: is("phone"),
+      pic: !window.live3d,
+      isGreet: is("greet"),
+      isSleep: is("sleep"),
+      time: String(h).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"),
+      tripTime: m >= 60 ? Math.floor(m / 60) + " h " + m % 60 + " m" : m > 0 ? m + " min" : sec + " sec",
+      tripKm: s.km.toFixed(1),
+      isSat: s.sat,
+      mapDay: !s.sat && !night,
+      mapNight: !s.sat && night,
+      satLabel: s.sat ? "3D" : "Satellite",
+      cls3d: s.sat ? "off" : "on",
+      clsSat: s.sat ? "on" : "off",
+      toggleSat: () => this.setState((z) => ({ sat: !z.sat })),
+      set3d: () => this.setState({ sat: false }),
+      setSat: () => this.setState({ sat: true }),
+      song: s.ph ? SONGS[s.song][0] : "No music",
+      artist: s.ph ? SONGS[s.song][1] : "iPhone not connected",
+      prog: s.ph ? "38%" : "0%",
+      phOp: s.ph ? 1 : 0.35,
+      isAway: is("away"),
+      awayText: { call: "Turn on Bluetooth on your iPhone to call and see your contacts.", music: "Turn on Bluetooth on your iPhone to play its music.", phone: "Turn on Bluetooth and Wi-Fi on your iPhone, or plug in its cable." }[s.want],
+      playing: s.ph && s.play,
+      paused: !s.ph || !s.play,
+      prev: s.ph ? song(-1) : () => {
+      },
+      next: s.ph ? song(1) : () => {
+      },
+      toggle: () => s.ph && this.setState((z) => ({ play: !z.play })),
+      goHome: () => this.go("home"),
+      openMaps: () => this.go("maps"),
+      openMusic: () => this.go("music"),
+      openCall: () => this.go("call"),
+      openPhone: () => window.Car && window.Car.openCarPlay ? window.Car.openCarPlay() : this.mirror(),
+      isSettings: is("settings"),
+      openSettings: () => window.Car && window.Car.openSettings ? window.Car.openSettings() : this.go("settings"),
+      isCar: is("car"),
+      openCar: () => this.go("car"),
+      obdDot: s.car.live ? "dot on" : "dot",
+      obdText: s.car.live ? "Scanner connected" : "Sample values",
+      obdNote: s.car.live ? "" : "Preview. In the car, these numbers come from the scanner.",
+      carTemp: s.car.temp,
+      carVolt: s.car.volt,
+      carLoad: s.car.load,
+      carAir: s.car.air,
+      carKml: s.speed > 3 ? s.car.kml : "–",
+      carKmlU: s.speed > 3 ? "km/L" : "",
+      carCodes: s.car.codes.length ? s.car.codes.join(" ") : "None",
+      isApps: is("apps"),
+      openApps: () => window.Car && window.Car.openApps ? window.Car.openApps() : this.go("apps", { page: 0, tried: "" }),
+      tryApp: (e) => this.setState({ tried: e.target.closest("button").getAttribute("aria-label") }),
+      appNote: s.tried ? s.tried + " will open when this runs in your car." : "Preview. In the car, your panel's own apps show here.",
+      pg0: s.page ? "" : "on",
+      pg1: s.page ? "on" : "",
+      sleep: () => this.go("sleep"),
+      replay: () => this.welcome(),
+      phoneHome: () => {
+        if (!is("calling")) this.setState({ view: "home", app: "" });
+      },
+      linking: !s.link,
+      linked: s.link,
+      pvHome: v === "home",
+      pvTitle: v !== "home" && v !== "ring",
+      pvChat: v === "chat",
+      pvCall: v === "call",
+      pvPlay: v === "play",
+      pvFeed: v === "feed",
+      pvOther: v === "other",
+      pvRing: v === "ring",
+      appName: s.app,
+      ...Object.fromEntries(APPS.map((a, i) => ["app" + i, () => this.setState({ view: a.v, app: a.name })])),
+      art: "art art" + (s.ph ? s.song : "x"),
+      apps: APPS.map((a) => ({ ...a, open: () => this.setState({ view: a.v, app: a.name }) })),
+      favs: ["Ammi", "Abbu", "Ahmed", "Fatima", "Hassan"].map((n) => person(n)),
       contacts: PEOPLE.map((n, i) => ({ ...person(n), letter: n[0], head: !i || PEOPLE[i - 1][0] !== n[0] })),
-      recents: [['Ammi', 'incoming', '19:20'], ['Hassan', 'missed', '17:05'], ['Bilal', 'outgoing', 'Yesterday'], ['Sana', 'missed', 'Yesterday'], ['Ahmed', 'incoming', 'Tuesday'], ['Omar', 'outgoing', 'Monday']].map(([n, sub, when]) => ({ ...person(n), sub, when, cls: sub === 'missed' ? 'missed' : '' })),
-      hits: PEOPLE.filter(match).map((n) => person(n)), places: PLACES.filter(match).map((n) => ({ name: n, sub: 'Lahore', pick: () => this.setState({ place: n, drive: false, kb: '', q: '' }) })),
-      hasHits: found > 0, noHits: !found, q: s.q, qEmpty: !s.q, qAny: !!s.q, qHint: s.kb === 'map' ? 'Where to?' : 'Search contacts', qClear: () => this.setState({ q: '' }), qDel: () => this.type('Backspace'), qSpace: () => this.type(' '),
-      qDone: () => { const f = (s.kb === 'map' ? PLACES : PEOPLE).filter(match)[0]; if (s.q && f) s.kb === 'map' ? this.setState({ place: f, drive: false, kb: '', q: '' }) : call(f)(); },
-      kbOff: !s.kb, kbIsCall: s.kb === 'call', kbIsMap: s.kb === 'map', kbCall: () => this.setState({ kb: 'call', q: '' }), kbMap: () => this.setState({ kb: 'map', q: '' }), kbClose: () => this.setState({ kb: '', q: '' }),
-      kr1: letters('QWERTYUIOP'), kr2: letters('ASDFGHJKL'), kr3: letters('ZXCVBNM'),
-      tabFav: s.tab === 'fav', tabRec: s.tab === 'rec', tabCon: s.tab === 'con', tabName: { fav: 'Favorites', rec: 'Recents', con: 'Contacts' }[s.tab], clsFav: s.tab === 'fav' ? 'sel' : '', clsRec: s.tab === 'rec' ? 'sel' : '', clsCon: s.tab === 'con' ? 'sel' : '', goFav: () => this.setState({ tab: 'fav' }), goRec: () => this.setState({ tab: 'rec' }), goCon: () => this.setState({ tab: 'con' }),
-      padOff: !s.pad, padShow: s.pad, padOn: () => this.setState({ pad: true }), padHide: () => this.setState({ pad: false }),
-      place: s.place, hasPlace: !!s.place, noPlace: !s.place, picked: !!s.place && !s.drive, driving: !!s.place && s.drive, drive: () => this.setState({ drive: true }), unplace: () => this.setState({ place: '', drive: false }), toHome: () => this.setState({ place: 'Home', drive: false }), toWork: () => this.setState({ place: 'Work', drive: false }),
-      showList: s.list, showArt: !s.list, songList: () => this.setState((z) => ({ list: !z.list })), songs: SONGS.map(([name, sub], i) => ({ name, sub, art: 'art' + i, cls: i === s.song ? 'now' : '', play: () => this.setState({ song: i, play: true }) })),
-      keys: '123456789*0#'.split('').map((n, i) => ({ n, l: ['', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ', '', '+', ''][i], tone: () => {}, press: () => this.setState((z) => ({ num: (z.num + n).slice(0, 14) })) })),
-      number: s.num || 'Enter number', del: () => this.setState((z) => ({ num: z.num.slice(0, -1) })), dial: () => { if (s.num) call(s.num)(); },
-      callee: s.callee, calleeIni: /^[a-z]/i.test(s.callee) ? s.callee[0] : '#', callTime: cs < 3 ? 'Calling…' : Math.floor((cs - 3) / 60) + ':' + String((cs - 3) % 60).padStart(2, '0'),
-      endCall: () => this.go(s.from), mute: () => this.setState((z) => ({ muted: !z.muted })), speaker: () => this.setState((z) => ({ spk: !z.spk })), clsMute: s.muted ? 'on' : 'key', clsSpk: s.spk ? 'on' : 'key',
-      chats: [['Sample chat 1', 'Are you on the way?'], ['Sample chat 2', 'See you at eight'], ['Sample chat 3', 'Thanks!'], ['Sample chat 4', 'Call me when free']].map(([name, text]) => ({ name, text })),
-      posts: [{ name: 'Sample post 1', bg: '#5f8fb8' }, { name: 'Sample post 2', bg: '#b87a5f' }],
+      recents: [["Ammi", "incoming", "19:20"], ["Hassan", "missed", "17:05"], ["Bilal", "outgoing", "Yesterday"], ["Sana", "missed", "Yesterday"], ["Ahmed", "incoming", "Tuesday"], ["Omar", "outgoing", "Monday"]].map(([n, sub, when]) => ({ ...person(n), sub, when, cls: sub === "missed" ? "missed" : "" })),
+      hits: PEOPLE.filter(match).map((n) => person(n)),
+      places: PLACES.filter(match).map((n) => ({ name: n, sub: "Lahore", pick: () => this.setState({ place: n, drive: false, kb: "", q: "" }) })),
+      hasHits: found > 0,
+      noHits: !found,
+      q: s.q,
+      qEmpty: !s.q,
+      qAny: !!s.q,
+      qHint: s.kb === "map" ? "Where to?" : "Search contacts",
+      qClear: () => this.setState({ q: "" }),
+      qDel: () => this.type("Backspace"),
+      qSpace: () => this.type(" "),
+      qDone: () => {
+        const f = (s.kb === "map" ? PLACES : PEOPLE).filter(match)[0];
+        if (s.q && f) s.kb === "map" ? this.setState({ place: f, drive: false, kb: "", q: "" }) : call(f)();
+      },
+      kbOff: !s.kb,
+      kbIsCall: s.kb === "call",
+      kbIsMap: s.kb === "map",
+      kbCall: () => this.setState({ kb: "call", q: "" }),
+      kbMap: () => this.setState({ kb: "map", q: "" }),
+      kbClose: () => this.setState({ kb: "", q: "" }),
+      kr1: letters("QWERTYUIOP"),
+      kr2: letters("ASDFGHJKL"),
+      kr3: letters("ZXCVBNM"),
+      tabFav: s.tab === "fav",
+      tabRec: s.tab === "rec",
+      tabCon: s.tab === "con",
+      tabName: { fav: "Favorites", rec: "Recents", con: "Contacts" }[s.tab],
+      clsFav: s.tab === "fav" ? "sel" : "",
+      clsRec: s.tab === "rec" ? "sel" : "",
+      clsCon: s.tab === "con" ? "sel" : "",
+      goFav: () => this.setState({ tab: "fav" }),
+      goRec: () => this.setState({ tab: "rec" }),
+      goCon: () => this.setState({ tab: "con" }),
+      padOff: !s.pad,
+      padShow: s.pad,
+      padOn: () => this.setState({ pad: true }),
+      padHide: () => this.setState({ pad: false }),
+      place: s.place,
+      hasPlace: !!s.place,
+      noPlace: !s.place,
+      picked: !!s.place && !s.drive,
+      driving: !!s.place && s.drive,
+      drive: () => this.setState({ drive: true }),
+      unplace: () => this.setState({ place: "", drive: false }),
+      toHome: () => this.setState({ place: "Home", drive: false }),
+      toWork: () => this.setState({ place: "Work", drive: false }),
+      showList: s.list,
+      showArt: !s.list,
+      songList: () => this.setState((z) => ({ list: !z.list })),
+      songs: SONGS.map(([name, sub], i) => ({ name, sub, art: "art" + i, cls: i === s.song ? "now" : "", play: () => this.setState({ song: i, play: true }) })),
+      keys: "123456789*0#".split("").map((n, i) => ({ n, l: ["", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ", "", "+", ""][i], tone: () => {
+      }, press: () => this.setState((z) => ({ num: (z.num + n).slice(0, 14) })) })),
+      number: s.num || "Enter number",
+      del: () => this.setState((z) => ({ num: z.num.slice(0, -1) })),
+      dial: () => {
+        if (s.num) call(s.num)();
+      },
+      callee: s.callee,
+      calleeIni: /^[a-z]/i.test(s.callee) ? s.callee[0] : "#",
+      callTime: cs < 3 ? "Calling…" : Math.floor((cs - 3) / 60) + ":" + String((cs - 3) % 60).padStart(2, "0"),
+      endCall: () => this.go(s.from),
+      mute: () => this.setState((z) => ({ muted: !z.muted })),
+      speaker: () => this.setState((z) => ({ spk: !z.spk })),
+      clsMute: s.muted ? "on" : "key",
+      clsSpk: s.spk ? "on" : "key",
+      chats: [["Sample chat 1", "Are you on the way?"], ["Sample chat 2", "See you at eight"], ["Sample chat 3", "Thanks!"], ["Sample chat 4", "Call me when free"]].map(([name, text]) => ({ name, text })),
+      posts: [{ name: "Sample post 1", bg: "#5f8fb8" }, { name: "Sample post 2", bg: "#b87a5f" }]
     };
   }
 }
 </script>
-<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script><script src="car3d.js?v=mydfymb4"></script></body>
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script><script src="car3d.js?v=myej0l3s"></script></body>
 </html>
