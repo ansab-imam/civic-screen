@@ -49,6 +49,36 @@ addEventListener("DOMContentLoaded", () => {
       }
     };
   }
+  if (window.Car && Car.hasMedia) {
+    window.__media = null;
+    window.__mediaUpdate = (m) => {
+      window.__media = m;
+      c.setState({});
+    };
+    const rv0 = c.renderVals.bind(c);
+    c.renderVals = () => {
+      const v = rv0(), m = window.__media;
+      if (m && m.title) {
+        v.song = m.title;
+        v.artist = m.artist || "";
+        v.prog = m.dur > 0 ? Math.max(0, Math.min(100, m.pos / m.dur * 100)).toFixed(1) + "%" : "0%";
+        v.playing = !!m.playing;
+        v.paused = !m.playing;
+        v.phOp = 1;
+      } else {
+        v.song = "Nothing playing";
+        v.artist = m && m.access === false ? "Tap play to allow music access" : "Play music on your phone";
+        v.prog = "0%";
+        v.playing = false;
+        v.paused = true;
+        v.phOp = 1;
+      }
+      v.prev = () => Car.media("prev");
+      v.next = () => Car.media("next");
+      v.toggle = () => Car.media("toggle");
+      return v;
+    };
+  }
   const get = (p, s) => {
     p = p.trim();
     return p === "true" ? true : p === "false" ? false : p.split(".").reduce((o, k) => o == null ? o : o[k], s);

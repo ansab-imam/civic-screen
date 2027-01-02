@@ -7,6 +7,12 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.ComponentName;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
+import org.json.JSONObject;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -150,6 +156,7 @@ public class Main extends Activity {
     });
 
     checkForAppUpdate();
+    startMedia();
     ui.postDelayed(this::healthCheck, 15000);
     ui.postDelayed(this::setupStep, 1500);
   }
@@ -184,7 +191,7 @@ public class Main extends Activity {
       if (good) return;
       StringBuilder sb = new StringBuilder("The screen did not start. Please take a photo of this and send it.\n\n");
       sb.append("Web engine: ").append(web.getSettings().getUserAgentString()).append("\n");
-      sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")  App: 3\n");
+      sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")  App: 4\n");
       sb.append("Page: ").append(res).append("\n\n");
       if (errors.isEmpty()) sb.append("No error messages.\n");
       for (String e : errors) sb.append("- ").append(e).append("\n");
@@ -246,6 +253,13 @@ public class Main extends Activity {
           () -> open(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
         return;
       }
+    }
+    if (!hasNotifAccess() && !prefs.getBoolean("askedNotif", false)) {
+      prefs.edit().putBoolean("askedNotif", true).apply();
+      explain("Show your phone's music",
+        "On the next screen, turn on \"Civic now playing\". This lets the home screen show and control the song playing from your phone.",
+        () -> open(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")));
+      return;
     }
     if (!isDefaultHome() && !prefs.getBoolean("askedHome", false)) {
       prefs.edit().putBoolean("askedHome", true).apply();
@@ -312,6 +326,8 @@ public class Main extends Activity {
     @JavascriptInterface public void openApps() { ui.post(Main.this::showApps); }
     @JavascriptInterface public void openCarPlay() { ui.post(() -> pick("mirror", "Pick your phone mirroring app", new String[]{"diplay", "carplay", "zlink", "autokit", "carlink", "easyconn", "mirror", "androidauto", "phonelink", "link"})); }
     @JavascriptInterface public void openPhone() { ui.post(() -> pick("phone", "Pick your Bluetooth phone app", new String[]{"btdialer", "bluetooth", "dialer", "btphone", "bt", "phone", "dial"})); }
+    @JavascriptInterface public void media(String cmd) { ui.post(() -> mediaCmd(cmd)); }
+    @JavascriptInterface public boolean hasMedia() { return true; }
     @JavascriptInterface public void resetPicks() { prefs.edit().remove("app_mirror").remove("app_phone").apply(); }
     @JavascriptInterface public void openApp(String pkg) { ui.post(() -> launch(pkg)); }
     @JavascriptInterface public boolean isApp() { return true; }
@@ -340,6 +356,88 @@ public class Main extends Activity {
       if (hit.size() > 1) break;
     }
     showApps("app_" + kind, title);
+  }
+
+  // ---------------------------------------------------------------- now playing (the phone's music over Bluetooth, or any player on the panel)
+  MediaController mc;
+  MediaController.Callback mcb = new MediaController.Callback() {
+    @Override public void onMetadataChanged(MediaMetadata m) { pushMedia(); }
+    @Override public void onPlaybackStateChanged(PlaybackState st) { pushMedia(); }
+    @Override public void onSessionDestroyed() { pickSession(); }
+  };
+  MediaSessionManager.OnActiveSessionsChangedListener msl = l -> ui.post(this::pickSession);
+  boolean mediaOn;
+
+  boolean hasNotifAccess() {
+    String f = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
+    return f != null && f.contains(getPackageName());
+  }
+
+  void startMedia() {
+    if (mediaOn || !hasNotifAccess()) return;
+    try {
+      MediaSessionManager m = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
+      m.addOnActiveSessionsChangedListener(msl, new ComponentName(this, MediaListener.class));
+      mediaOn = true;
+      pickSession();
+      ui.postDelayed(new Runnable() { public void run() { if (mc != null && isPlaying()) pushMedia(); ui.postDelayed(this, 1000); } }, 1000);
+    } catch (Exception e) { mediaOn = false; }
+  }
+
+  void pickSession() {
+    try {
+      MediaSessionManager m = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
+      List<MediaController> l = m.getActiveSessions(new ComponentName(this, MediaListener.class));
+      MediaController best = null;
+      for (MediaController c : l) { PlaybackState st = c.getPlaybackState(); if (st != null && st.getState() == PlaybackState.STATE_PLAYING) { best = c; break; } }
+      if (best == null && !l.isEmpty()) best = l.get(0);
+      if (mc != null && (best == null || !mc.getSessionToken().equals(best.getSessionToken()))) mc.unregisterCallback(mcb);
+      if (best != null && (mc == null || !mc.getSessionToken().equals(best.getSessionToken()))) best.registerCallback(mcb, ui);
+      mc = best;
+    } catch (Exception e) { mc = null; }
+    pushMedia();
+  }
+
+  boolean isPlaying() { PlaybackState st = mc == null ? null : mc.getPlaybackState(); return st != null && st.getState() == PlaybackState.STATE_PLAYING; }
+
+  void pushMedia() {
+    try {
+      JSONObject o = new JSONObject();
+      if (mc != null && mc.getMetadata() != null) {
+        MediaMetadata m = mc.getMetadata();
+        String t = m.getString(MediaMetadata.METADATA_KEY_TITLE), a = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        if (a == null) a = m.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
+        o.put("title", t == null ? "" : t);
+        o.put("artist", a == null ? "" : a);
+        o.put("dur", m.getLong(MediaMetadata.METADATA_KEY_DURATION));
+        PlaybackState st = mc.getPlaybackState();
+        long pos = 0;
+        if (st != null) { pos = st.getPosition(); if (st.getState() == PlaybackState.STATE_PLAYING && st.getLastPositionUpdateTime() > 0) pos += (long) ((android.os.SystemClock.elapsedRealtime() - st.getLastPositionUpdateTime()) * st.getPlaybackSpeed()); }
+        o.put("pos", pos);
+        o.put("playing", isPlaying());
+      }
+      o.put("access", hasNotifAccess());
+      js("window.__mediaUpdate&&__mediaUpdate(" + o.toString() + ")");
+    } catch (Exception e) {}
+  }
+
+  void mediaCmd(String cmd) {
+    if (!hasNotifAccess()) { askNotif(true); return; }
+    if (mc == null) { pickSession(); if (mc == null) return; }
+    MediaController.TransportControls t = mc.getTransportControls();
+    if ("next".equals(cmd)) t.skipToNext();
+    else if ("prev".equals(cmd)) t.skipToPrevious();
+    else if (isPlaying()) t.pause(); else t.play();
+  }
+
+  void askNotif(boolean force) {
+    if (!force && prefs.getBoolean("askedNotif", false)) return;
+    prefs.edit().putBoolean("askedNotif", true).apply();
+    new AlertDialog.Builder(this)
+      .setTitle("Show your phone's music")
+      .setMessage("To show the song playing from your phone and control it, turn on \"Civic now playing\" on the next screen.")
+      .setPositiveButton("Open", (d, w) -> open(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")))
+      .setNegativeButton("Later", null).show();
   }
 
   String findCarPlay() {
@@ -424,6 +522,7 @@ public class Main extends Activity {
     removeHomeButton();
     hideBars();
     if (web != null) web.onResume();
+    startMedia();
   }
 
   @Override protected void onPause() {
