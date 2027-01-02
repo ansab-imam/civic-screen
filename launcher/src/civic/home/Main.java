@@ -184,7 +184,7 @@ public class Main extends Activity {
       if (good) return;
       StringBuilder sb = new StringBuilder("The screen did not start. Please take a photo of this and send it.\n\n");
       sb.append("Web engine: ").append(web.getSettings().getUserAgentString()).append("\n");
-      sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")  App: 2\n");
+      sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")  App: 3\n");
       sb.append("Page: ").append(res).append("\n\n");
       if (errors.isEmpty()) sb.append("No error messages.\n");
       for (String e : errors) sb.append("- ").append(e).append("\n");
@@ -310,7 +310,9 @@ public class Main extends Activity {
     @JavascriptInterface public void openHomeSettings() { ui.post(Main.this::openHomeSettings); }
     @JavascriptInterface public void retry() { ui.post(Main.this::retry); }
     @JavascriptInterface public void openApps() { ui.post(Main.this::showApps); }
-    @JavascriptInterface public void openCarPlay() { ui.post(() -> { if (!launch(findCarPlay())) showApps(); }); }
+    @JavascriptInterface public void openCarPlay() { ui.post(() -> pick("mirror", "Pick your phone mirroring app", new String[]{"diplay", "carplay", "zlink", "autokit", "carlink", "easyconn", "mirror", "androidauto", "phonelink", "link"})); }
+    @JavascriptInterface public void openPhone() { ui.post(() -> pick("phone", "Pick your Bluetooth phone app", new String[]{"btdialer", "bluetooth", "dialer", "btphone", "bt", "phone", "dial"})); }
+    @JavascriptInterface public void resetPicks() { prefs.edit().remove("app_mirror").remove("app_phone").apply(); }
     @JavascriptInterface public void openApp(String pkg) { ui.post(() -> launch(pkg)); }
     @JavascriptInterface public boolean isApp() { return true; }
     @JavascriptInterface public void speak(String text, float rate, float pitch, String id) {
@@ -321,6 +323,23 @@ public class Main extends Activity {
       tts.speak(text, TextToSpeech.QUEUE_FLUSH, p, id);
     }
     @JavascriptInterface public void stopSpeaking() { if (ttsReady) tts.stop(); }
+  }
+
+  // Open the panel's own app for a job. Remembers the choice; asks once if it can't tell which app it is.
+  void pick(String kind, String title, String[] words) {
+    String saved = prefs.getString("app_" + kind, null);
+    if (saved != null && launch(saved)) return;
+    PackageManager pm = getPackageManager();
+    for (String w : words) {
+      List<String> hit = new ArrayList<>();
+      for (ResolveInfo r : launchable()) {
+        String p = r.activityInfo.packageName.toLowerCase(Locale.US), l = r.loadLabel(pm).toString().toLowerCase(Locale.US).replace(" ", "");
+        if (p.contains(w) || l.contains(w)) hit.add(r.activityInfo.packageName);
+      }
+      if (hit.size() == 1) { prefs.edit().putString("app_" + kind, hit.get(0)).apply(); launch(hit.get(0)); return; }
+      if (hit.size() > 1) break;
+    }
+    showApps("app_" + kind, title);
   }
 
   String findCarPlay() {
@@ -350,7 +369,9 @@ public class Main extends Activity {
   }
 
   // The panel's own apps, with their own icons. Tap to open.
-  void showApps() {
+  void showApps() { showApps(null, null); }
+
+  void showApps(final String saveKey, String title) {
     final PackageManager pm = getPackageManager();
     final List<ResolveInfo> apps = launchable();
     GridView g = new GridView(this);
@@ -380,8 +401,10 @@ public class Main extends Activity {
         return c;
       }
     });
-    g.setOnItemClickListener((p, v, i, id) -> { if (d[0] != null) d[0].dismiss(); launch(apps.get(i).activityInfo.packageName); });
-    d[0] = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen).setView(g).create();
+    g.setOnItemClickListener((p, v, i, id) -> { if (d[0] != null) d[0].dismiss(); String pk = apps.get(i).activityInfo.packageName; if (saveKey != null) prefs.edit().putString(saveKey, pk).apply(); launch(pk); });
+    AlertDialog.Builder bd = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen).setView(g);
+    if (title != null) bd.setTitle(title);
+    d[0] = bd.create();
     d[0].setOnDismissListener(x -> hideBars());
     d[0].show();
   }
@@ -446,8 +469,11 @@ public class Main extends Activity {
 
   // Pressing Home while already home: go back to the design's home screen. Back does nothing here.
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); removeHomeButton(); hideBars(); }
-  @Override public boolean onKeyDown(int k, KeyEvent e) { return k == KeyEvent.KEYCODE_BACK || super.onKeyDown(k, e); }
-  @Override public void onBackPressed() {}
+  @Override public boolean onKeyDown(int k, KeyEvent e) { if (k == KeyEvent.KEYCODE_BACK) { onBackPressed(); return true; } return super.onKeyDown(k, e); }
+  // Back button: close the open screen and return to the home screen.
+  @Override public void onBackPressed() {
+    js("(function(){var a=window.app;if(!a||!a.state)return;var s=a.state;if(s.kb){a.setState({kb:'',q:''});return}if(s.view&&s.view!=='home'){a.setState({view:'home'});return}if(['home','greet','sleep','start',''].indexOf(s.stage||'')<0)a.go('home')})()");
+  }
 
   @Override protected void onDestroy() {
     removeHomeButton();

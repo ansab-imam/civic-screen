@@ -23,6 +23,32 @@ addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("x-dc"), tpl = root.querySelector(":scope > div"), src = document.querySelector("[data-dc-script]").textContent;
   const c = new (new Function("DCLogic", src + ";return Component")(DCLogic))();
   window.app = c;
+  if (window.Car && Car.openPhone) {
+    const go0 = c.go.bind(c);
+    c.go = (stage, more) => {
+      if (stage === "call" || stage === "calling") {
+        try {
+          Car.openPhone();
+          return;
+        } catch (e) {
+        }
+      }
+      if (stage === "phone" || stage === "away" && more && more.want === "phone") {
+        try {
+          Car.openCarPlay();
+          return;
+        } catch (e) {
+        }
+      }
+      return go0(stage, more);
+    };
+    c.mirror = () => {
+      try {
+        Car.openCarPlay();
+      } catch (e) {
+      }
+    };
+  }
   const get = (p, s) => {
     p = p.trim();
     return p === "true" ? true : p === "false" ? false : p.split(".").reduce((o, k) => o == null ? o : o[k], s);
