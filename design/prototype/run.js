@@ -168,12 +168,16 @@ addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
   });
   const bez = document.getElementById("bezel"), room = document.getElementById("room"), fit = () => {
-    const w = room.clientWidth || window.innerWidth || screen.width, h = room.clientHeight || window.innerHeight || screen.height, k = Math.min(w / 1024, h / 600);
-    if (!(k > 0.05) || !isFinite(k)) {
-      bez.style.transform = "none";
-      return;
-    }
-    bez.style.transform = Math.abs(k - 1) < 0.01 ? "none" : "scale(" + k + ")";
+    const w = window.innerWidth || document.documentElement.clientWidth || screen.width, h = window.innerHeight || document.documentElement.clientHeight || screen.height;
+    let k = Math.min(w / 1024, h / 600);
+    if (!(k > 0.05) || !isFinite(k)) k = 1;
+    if (Math.abs(k - 1) < 0.01) k = 1;
+    room.style.cssText = "position:fixed;left:0;top:0;width:" + w + "px;height:" + h + "px;overflow:hidden";
+    bez.style.margin = "0";
+    bez.style.transformOrigin = "0 0";
+    bez.style.left = Math.round((w - 1024 * k) / 2) + "px";
+    bez.style.top = Math.round((h - 600 * k) / 2) + "px";
+    bez.style.transform = k === 1 ? "none" : "scale(" + k + ")";
   };
   addEventListener("resize", fit);
   addEventListener("load", fit);
